@@ -1,0 +1,1259 @@
+{
+  "note": "A/B alternado do publisher da outbox: 'single' reproduz o publisher antigo (um SendMessage por evento, lote de 20); 'batch' é o atual (SendMessageBatch, lote de 100). 3 repetições de cada, LocalStack reiniciado antes de cada rodada, filas apagadas ao fim de cada cenário. Cenários: 500 wallets c=8/32/96 e 1 wallet c=32.",
+  "single": [
+    [
+      {
+        "scenario": "wallets distribuídas (500 wallets)",
+        "concurrency": 8,
+        "wallets": 500,
+        "processes": 3,
+        "seconds": 10,
+        "accepted": 5850,
+        "rejected": 0,
+        "replays": 647,
+        "errors": 0,
+        "retriedAfterError": 0,
+        "serverErrors": {},
+        "statusCounts": {
+          "200": 647,
+          "201": 5850
+        },
+        "throughputPerSecond": 649.5,
+        "clientLatencyMs": {
+          "p50": 12,
+          "p95": 20.3,
+          "p99": 26,
+          "max": 66.8
+        },
+        "serverLatencyMs": {
+          "p50": 25,
+          "p95": 25,
+          "p99": 50
+        },
+        "walletLockWaitAvgMs": 0.94,
+        "lockConflicts": 0,
+        "retries": 0,
+        "outboxMaxLagSeconds": 26.69,
+        "outboxMaxPending": 10380,
+        "outboxDrainSeconds": 26.23,
+        "outboxCycle": {
+          "cycles": 604,
+          "eventsPerCycle": 19.4,
+          "claimAvgMs": 136.6,
+          "publishAvgMs": 40.7,
+          "saveAvgMs": 0.8
+        },
+        "invariants": {
+          "ok": true,
+          "walletsWhereBalanceDiffersFromLedger": 0,
+          "debitEntries": 5850,
+          "expectedDebitEntries": 5850,
+          "betTransactions": 5850,
+          "expectedBetTransactions": 5850,
+          "balanceDifference": "0.00"
+        }
+      },
+      {
+        "scenario": "wallets distribuídas (500 wallets)",
+        "concurrency": 32,
+        "wallets": 500,
+        "processes": 3,
+        "seconds": 10,
+        "accepted": 7364,
+        "rejected": 0,
+        "replays": 799,
+        "errors": 0,
+        "retriedAfterError": 0,
+        "serverErrors": {},
+        "statusCounts": {
+          "200": 799,
+          "201": 7364
+        },
+        "throughputPerSecond": 814.8,
+        "clientLatencyMs": {
+          "p50": 39.7,
+          "p95": 65,
+          "p99": 78.4,
+          "max": 147
+        },
+        "serverLatencyMs": {
+          "p50": 50,
+          "p95": 100,
+          "p99": 100
+        },
+        "walletLockWaitAvgMs": 2.07,
+        "lockConflicts": 0,
+        "retries": 0,
+        "outboxMaxLagSeconds": 9.29,
+        "outboxMaxPending": 11238,
+        "outboxDrainSeconds": 9.32,
+        "outboxCycle": {
+          "cycles": 744,
+          "eventsPerCycle": 19.8,
+          "claimAvgMs": 20.6,
+          "publishAvgMs": 52.1,
+          "saveAvgMs": 1.7
+        },
+        "invariants": {
+          "ok": true,
+          "walletsWhereBalanceDiffersFromLedger": 0,
+          "debitEntries": 7364,
+          "expectedDebitEntries": 7364,
+          "betTransactions": 7364,
+          "expectedBetTransactions": 7364,
+          "balanceDifference": "0.00"
+        }
+      },
+      {
+        "scenario": "wallets distribuídas (500 wallets)",
+        "concurrency": 96,
+        "wallets": 500,
+        "processes": 3,
+        "seconds": 10.1,
+        "accepted": 7597,
+        "rejected": 0,
+        "replays": 795,
+        "errors": 0,
+        "retriedAfterError": 0,
+        "serverErrors": {},
+        "statusCounts": {
+          "200": 795,
+          "201": 7597
+        },
+        "throughputPerSecond": 830,
+        "clientLatencyMs": {
+          "p50": 98.1,
+          "p95": 240.2,
+          "p99": 281.2,
+          "max": 323.2
+        },
+        "serverLatencyMs": {
+          "p50": 100,
+          "p95": 250,
+          "p99": 500
+        },
+        "walletLockWaitAvgMs": 2.21,
+        "lockConflicts": 0,
+        "retries": 0,
+        "outboxMaxLagSeconds": 9.85,
+        "outboxMaxPending": 12196,
+        "outboxDrainSeconds": 9.95,
+        "outboxCycle": {
+          "cycles": 765,
+          "eventsPerCycle": 19.9,
+          "claimAvgMs": 18,
+          "publishAvgMs": 49.7,
+          "saveAvgMs": 1.6
+        },
+        "invariants": {
+          "ok": true,
+          "walletsWhereBalanceDiffersFromLedger": 0,
+          "debitEntries": 7597,
+          "expectedDebitEntries": 7597,
+          "betTransactions": 7597,
+          "expectedBetTransactions": 7597,
+          "balanceDifference": "0.00"
+        }
+      },
+      {
+        "scenario": "wallet quente (1 wallet)",
+        "concurrency": 32,
+        "wallets": 1,
+        "processes": 3,
+        "seconds": 10.1,
+        "accepted": 2241,
+        "rejected": 0,
+        "replays": 233,
+        "errors": 0,
+        "retriedAfterError": 0,
+        "serverErrors": {},
+        "statusCounts": {
+          "200": 233,
+          "201": 2241
+        },
+        "throughputPerSecond": 244.6,
+        "clientLatencyMs": {
+          "p50": 88.1,
+          "p95": 350.7,
+          "p99": 418.8,
+          "max": 559.9
+        },
+        "serverLatencyMs": {
+          "p50": 100,
+          "p95": 500,
+          "p99": 500
+        },
+        "walletLockWaitAvgMs": 79.91,
+        "lockConflicts": 0,
+        "retries": 0,
+        "outboxMaxLagSeconds": 8.56,
+        "outboxMaxPending": 2334,
+        "outboxDrainSeconds": 8.63,
+        "outboxCycle": {
+          "cycles": 4482,
+          "eventsPerCycle": 1,
+          "claimAvgMs": 1.4,
+          "publishAvgMs": 1.6,
+          "saveAvgMs": 0.3
+        },
+        "invariants": {
+          "ok": true,
+          "walletsWhereBalanceDiffersFromLedger": 0,
+          "debitEntries": 2241,
+          "expectedDebitEntries": 2241,
+          "betTransactions": 2241,
+          "expectedBetTransactions": 2241,
+          "balanceDifference": "0.00"
+        }
+      }
+    ],
+    [
+      {
+        "scenario": "wallets distribuídas (500 wallets)",
+        "concurrency": 8,
+        "wallets": 500,
+        "processes": 3,
+        "seconds": 10,
+        "accepted": 5543,
+        "rejected": 0,
+        "replays": 612,
+        "errors": 0,
+        "retriedAfterError": 0,
+        "serverErrors": {},
+        "statusCounts": {
+          "200": 612,
+          "201": 5543
+        },
+        "throughputPerSecond": 615.1,
+        "clientLatencyMs": {
+          "p50": 13.2,
+          "p95": 19.9,
+          "p99": 26.6,
+          "max": 64.6
+        },
+        "serverLatencyMs": {
+          "p50": 25,
+          "p95": 25,
+          "p99": 50
+        },
+        "walletLockWaitAvgMs": 1.03,
+        "lockConflicts": 0,
+        "retries": 0,
+        "outboxMaxLagSeconds": 4.84,
+        "outboxMaxPending": 5566,
+        "outboxDrainSeconds": 4.24,
+        "outboxCycle": {
+          "cycles": 560,
+          "eventsPerCycle": 19.8,
+          "claimAvgMs": 9,
+          "publishAvgMs": 63.3,
+          "saveAvgMs": 1.1
+        },
+        "invariants": {
+          "ok": true,
+          "walletsWhereBalanceDiffersFromLedger": 0,
+          "debitEntries": 5543,
+          "expectedDebitEntries": 5543,
+          "betTransactions": 5543,
+          "expectedBetTransactions": 5543,
+          "balanceDifference": "0.00"
+        }
+      },
+      {
+        "scenario": "wallets distribuídas (500 wallets)",
+        "concurrency": 32,
+        "wallets": 500,
+        "processes": 3,
+        "seconds": 10,
+        "accepted": 7187,
+        "rejected": 0,
+        "replays": 779,
+        "errors": 0,
+        "retriedAfterError": 0,
+        "serverErrors": {},
+        "statusCounts": {
+          "200": 779,
+          "201": 7187
+        },
+        "throughputPerSecond": 794.5,
+        "clientLatencyMs": {
+          "p50": 40.8,
+          "p95": 67.3,
+          "p99": 81.9,
+          "max": 144.4
+        },
+        "serverLatencyMs": {
+          "p50": 50,
+          "p95": 100,
+          "p99": 100
+        },
+        "walletLockWaitAvgMs": 2.11,
+        "lockConflicts": 0,
+        "retries": 0,
+        "outboxMaxLagSeconds": 8.83,
+        "outboxMaxPending": 10961,
+        "outboxDrainSeconds": 8.86,
+        "outboxCycle": {
+          "cycles": 723,
+          "eventsPerCycle": 19.9,
+          "claimAvgMs": 17.7,
+          "publishAvgMs": 55.4,
+          "saveAvgMs": 1.6
+        },
+        "invariants": {
+          "ok": true,
+          "walletsWhereBalanceDiffersFromLedger": 0,
+          "debitEntries": 7187,
+          "expectedDebitEntries": 7187,
+          "betTransactions": 7187,
+          "expectedBetTransactions": 7187,
+          "balanceDifference": "0.00"
+        }
+      },
+      {
+        "scenario": "wallets distribuídas (500 wallets)",
+        "concurrency": 96,
+        "wallets": 500,
+        "processes": 3,
+        "seconds": 10.1,
+        "accepted": 7441,
+        "rejected": 0,
+        "replays": 778,
+        "errors": 0,
+        "retriedAfterError": 0,
+        "serverErrors": {},
+        "statusCounts": {
+          "200": 778,
+          "201": 7441
+        },
+        "throughputPerSecond": 814.5,
+        "clientLatencyMs": {
+          "p50": 112.2,
+          "p95": 234.9,
+          "p99": 259.7,
+          "max": 306.6
+        },
+        "serverLatencyMs": {
+          "p50": 250,
+          "p95": 250,
+          "p99": 500
+        },
+        "walletLockWaitAvgMs": 2.27,
+        "lockConflicts": 0,
+        "retries": 0,
+        "outboxMaxLagSeconds": 9.62,
+        "outboxMaxPending": 11801,
+        "outboxDrainSeconds": 9.7,
+        "outboxCycle": {
+          "cycles": 749,
+          "eventsPerCycle": 19.9,
+          "claimAvgMs": 17.5,
+          "publishAvgMs": 50.5,
+          "saveAvgMs": 1.5
+        },
+        "invariants": {
+          "ok": true,
+          "walletsWhereBalanceDiffersFromLedger": 0,
+          "debitEntries": 7441,
+          "expectedDebitEntries": 7441,
+          "betTransactions": 7441,
+          "expectedBetTransactions": 7441,
+          "balanceDifference": "0.00"
+        }
+      },
+      {
+        "scenario": "wallet quente (1 wallet)",
+        "concurrency": 32,
+        "wallets": 1,
+        "processes": 3,
+        "seconds": 10.1,
+        "accepted": 2188,
+        "rejected": 0,
+        "replays": 224,
+        "errors": 0,
+        "retriedAfterError": 0,
+        "serverErrors": {},
+        "statusCounts": {
+          "200": 224,
+          "201": 2188
+        },
+        "throughputPerSecond": 238.7,
+        "clientLatencyMs": {
+          "p50": 90.1,
+          "p95": 365.1,
+          "p99": 422.5,
+          "max": 568.3
+        },
+        "serverLatencyMs": {
+          "p50": 100,
+          "p95": 500,
+          "p99": 500
+        },
+        "walletLockWaitAvgMs": 83.02,
+        "lockConflicts": 0,
+        "retries": 0,
+        "outboxMaxLagSeconds": 7.24,
+        "outboxMaxPending": 2179,
+        "outboxDrainSeconds": 7.45,
+        "outboxCycle": {
+          "cycles": 4376,
+          "eventsPerCycle": 1,
+          "claimAvgMs": 1.3,
+          "publishAvgMs": 1.5,
+          "saveAvgMs": 0.3
+        },
+        "invariants": {
+          "ok": true,
+          "walletsWhereBalanceDiffersFromLedger": 0,
+          "debitEntries": 2188,
+          "expectedDebitEntries": 2188,
+          "betTransactions": 2188,
+          "expectedBetTransactions": 2188,
+          "balanceDifference": "0.00"
+        }
+      }
+    ],
+    [
+      {
+        "scenario": "wallets distribuídas (500 wallets)",
+        "concurrency": 8,
+        "wallets": 500,
+        "processes": 3,
+        "seconds": 10,
+        "accepted": 5536,
+        "rejected": 0,
+        "replays": 611,
+        "errors": 0,
+        "retriedAfterError": 0,
+        "serverErrors": {},
+        "statusCounts": {
+          "200": 611,
+          "201": 5536
+        },
+        "throughputPerSecond": 614.3,
+        "clientLatencyMs": {
+          "p50": 13.1,
+          "p95": 19.8,
+          "p99": 25.2,
+          "max": 64.1
+        },
+        "serverLatencyMs": {
+          "p50": 25,
+          "p95": 25,
+          "p99": 25
+        },
+        "walletLockWaitAvgMs": 1.02,
+        "lockConflicts": 0,
+        "retries": 0,
+        "outboxMaxLagSeconds": 4.76,
+        "outboxMaxPending": 5370,
+        "outboxDrainSeconds": 4.09,
+        "outboxCycle": {
+          "cycles": 566,
+          "eventsPerCycle": 19.6,
+          "claimAvgMs": 8.2,
+          "publishAvgMs": 63,
+          "saveAvgMs": 1
+        },
+        "invariants": {
+          "ok": true,
+          "walletsWhereBalanceDiffersFromLedger": 0,
+          "debitEntries": 5536,
+          "expectedDebitEntries": 5536,
+          "betTransactions": 5536,
+          "expectedBetTransactions": 5536,
+          "balanceDifference": "0.00"
+        }
+      },
+      {
+        "scenario": "wallets distribuídas (500 wallets)",
+        "concurrency": 32,
+        "wallets": 500,
+        "processes": 3,
+        "seconds": 10,
+        "accepted": 7333,
+        "rejected": 0,
+        "replays": 797,
+        "errors": 0,
+        "retriedAfterError": 0,
+        "serverErrors": {},
+        "statusCounts": {
+          "200": 797,
+          "201": 7333
+        },
+        "throughputPerSecond": 810.5,
+        "clientLatencyMs": {
+          "p50": 39.2,
+          "p95": 66,
+          "p99": 80.6,
+          "max": 134.7
+        },
+        "serverLatencyMs": {
+          "p50": 50,
+          "p95": 100,
+          "p99": 100
+        },
+        "walletLockWaitAvgMs": 2.15,
+        "lockConflicts": 0,
+        "retries": 0,
+        "outboxMaxLagSeconds": 9.24,
+        "outboxMaxPending": 11345,
+        "outboxDrainSeconds": 9.25,
+        "outboxCycle": {
+          "cycles": 738,
+          "eventsPerCycle": 19.9,
+          "claimAvgMs": 18,
+          "publishAvgMs": 55.2,
+          "saveAvgMs": 1.7
+        },
+        "invariants": {
+          "ok": true,
+          "walletsWhereBalanceDiffersFromLedger": 0,
+          "debitEntries": 7333,
+          "expectedDebitEntries": 7333,
+          "betTransactions": 7333,
+          "expectedBetTransactions": 7333,
+          "balanceDifference": "0.00"
+        }
+      },
+      {
+        "scenario": "wallets distribuídas (500 wallets)",
+        "concurrency": 96,
+        "wallets": 500,
+        "processes": 3,
+        "seconds": 10.1,
+        "accepted": 7446,
+        "rejected": 0,
+        "replays": 777,
+        "errors": 0,
+        "retriedAfterError": 0,
+        "serverErrors": {},
+        "statusCounts": {
+          "200": 777,
+          "201": 7446
+        },
+        "throughputPerSecond": 811.6,
+        "clientLatencyMs": {
+          "p50": 106.5,
+          "p95": 240,
+          "p99": 278.6,
+          "max": 329.4
+        },
+        "serverLatencyMs": {
+          "p50": 250,
+          "p95": 250,
+          "p99": 500
+        },
+        "walletLockWaitAvgMs": 2.27,
+        "lockConflicts": 0,
+        "retries": 0,
+        "outboxMaxLagSeconds": 9.94,
+        "outboxMaxPending": 11732,
+        "outboxDrainSeconds": 9.88,
+        "outboxCycle": {
+          "cycles": 747,
+          "eventsPerCycle": 19.9,
+          "claimAvgMs": 15.9,
+          "publishAvgMs": 53.4,
+          "saveAvgMs": 1.5
+        },
+        "invariants": {
+          "ok": true,
+          "walletsWhereBalanceDiffersFromLedger": 0,
+          "debitEntries": 7446,
+          "expectedDebitEntries": 7446,
+          "betTransactions": 7446,
+          "expectedBetTransactions": 7446,
+          "balanceDifference": "0.00"
+        }
+      },
+      {
+        "scenario": "wallet quente (1 wallet)",
+        "concurrency": 32,
+        "wallets": 1,
+        "processes": 3,
+        "seconds": 10.2,
+        "accepted": 2222,
+        "rejected": 0,
+        "replays": 228,
+        "errors": 0,
+        "retriedAfterError": 0,
+        "serverErrors": {},
+        "statusCounts": {
+          "200": 228,
+          "201": 2222
+        },
+        "throughputPerSecond": 241.2,
+        "clientLatencyMs": {
+          "p50": 85,
+          "p95": 362,
+          "p99": 409.7,
+          "max": 504.1
+        },
+        "serverLatencyMs": {
+          "p50": 100,
+          "p95": 500,
+          "p99": 500
+        },
+        "walletLockWaitAvgMs": 82.16,
+        "lockConflicts": 0,
+        "retries": 0,
+        "outboxMaxLagSeconds": 8.9,
+        "outboxMaxPending": 2417,
+        "outboxDrainSeconds": 8.93,
+        "outboxCycle": {
+          "cycles": 4444,
+          "eventsPerCycle": 1,
+          "claimAvgMs": 1.4,
+          "publishAvgMs": 1.6,
+          "saveAvgMs": 0.4
+        },
+        "invariants": {
+          "ok": true,
+          "walletsWhereBalanceDiffersFromLedger": 0,
+          "debitEntries": 2222,
+          "expectedDebitEntries": 2222,
+          "betTransactions": 2222,
+          "expectedBetTransactions": 2222,
+          "balanceDifference": "0.00"
+        }
+      }
+    ]
+  ],
+  "batch": [
+    [
+      {
+        "scenario": "wallets distribuídas (500 wallets)",
+        "concurrency": 8,
+        "wallets": 500,
+        "processes": 3,
+        "seconds": 10,
+        "accepted": 5853,
+        "rejected": 0,
+        "replays": 647,
+        "errors": 0,
+        "retriedAfterError": 0,
+        "serverErrors": {},
+        "statusCounts": {
+          "200": 647,
+          "201": 5853
+        },
+        "throughputPerSecond": 649.4,
+        "clientLatencyMs": {
+          "p50": 12.5,
+          "p95": 19,
+          "p99": 23.8,
+          "max": 60.3
+        },
+        "serverLatencyMs": {
+          "p50": 25,
+          "p95": 25,
+          "p99": 25
+        },
+        "walletLockWaitAvgMs": 1,
+        "lockConflicts": 0,
+        "retries": 0,
+        "outboxMaxLagSeconds": 0.14,
+        "outboxMaxPending": 123,
+        "outboxDrainSeconds": 0.11,
+        "outboxCycle": {
+          "cycles": 1162,
+          "eventsPerCycle": 10.1,
+          "claimAvgMs": 2.9,
+          "publishAvgMs": 6,
+          "saveAvgMs": 1
+        },
+        "invariants": {
+          "ok": true,
+          "walletsWhereBalanceDiffersFromLedger": 0,
+          "debitEntries": 5853,
+          "expectedDebitEntries": 5853,
+          "betTransactions": 5853,
+          "expectedBetTransactions": 5853,
+          "balanceDifference": "0.00"
+        }
+      },
+      {
+        "scenario": "wallets distribuídas (500 wallets)",
+        "concurrency": 32,
+        "wallets": 500,
+        "processes": 3,
+        "seconds": 10,
+        "accepted": 7711,
+        "rejected": 0,
+        "replays": 838,
+        "errors": 0,
+        "retriedAfterError": 0,
+        "serverErrors": {},
+        "statusCounts": {
+          "200": 838,
+          "201": 7711
+        },
+        "throughputPerSecond": 853.5,
+        "clientLatencyMs": {
+          "p50": 37.7,
+          "p95": 62.6,
+          "p99": 78.9,
+          "max": 142.2
+        },
+        "serverLatencyMs": {
+          "p50": 50,
+          "p95": 100,
+          "p99": 100
+        },
+        "walletLockWaitAvgMs": 2.11,
+        "lockConflicts": 0,
+        "retries": 0,
+        "outboxMaxLagSeconds": 0.79,
+        "outboxMaxPending": 429,
+        "outboxDrainSeconds": 0.11,
+        "outboxCycle": {
+          "cycles": 397,
+          "eventsPerCycle": 38.8,
+          "claimAvgMs": 19.4,
+          "publishAvgMs": 22.3,
+          "saveAvgMs": 5.8
+        },
+        "invariants": {
+          "ok": true,
+          "walletsWhereBalanceDiffersFromLedger": 0,
+          "debitEntries": 7711,
+          "expectedDebitEntries": 7711,
+          "betTransactions": 7711,
+          "expectedBetTransactions": 7711,
+          "balanceDifference": "0.00"
+        }
+      },
+      {
+        "scenario": "wallets distribuídas (500 wallets)",
+        "concurrency": 96,
+        "wallets": 500,
+        "processes": 3,
+        "seconds": 10.1,
+        "accepted": 7759,
+        "rejected": 0,
+        "replays": 814,
+        "errors": 0,
+        "retriedAfterError": 0,
+        "serverErrors": {},
+        "statusCounts": {
+          "200": 814,
+          "201": 7759
+        },
+        "throughputPerSecond": 849.7,
+        "clientLatencyMs": {
+          "p50": 111.8,
+          "p95": 197.7,
+          "p99": 219.9,
+          "max": 264.8
+        },
+        "serverLatencyMs": {
+          "p50": 250,
+          "p95": 250,
+          "p99": 250
+        },
+        "walletLockWaitAvgMs": 2.22,
+        "lockConflicts": 0,
+        "retries": 0,
+        "outboxMaxLagSeconds": 1.45,
+        "outboxMaxPending": 935,
+        "outboxDrainSeconds": 0.21,
+        "outboxCycle": {
+          "cycles": 246,
+          "eventsPerCycle": 63.1,
+          "claimAvgMs": 26.7,
+          "publishAvgMs": 44.7,
+          "saveAvgMs": 6.8
+        },
+        "invariants": {
+          "ok": true,
+          "walletsWhereBalanceDiffersFromLedger": 0,
+          "debitEntries": 7759,
+          "expectedDebitEntries": 7759,
+          "betTransactions": 7759,
+          "expectedBetTransactions": 7759,
+          "balanceDifference": "0.00"
+        }
+      },
+      {
+        "scenario": "wallet quente (1 wallet)",
+        "concurrency": 32,
+        "wallets": 1,
+        "processes": 3,
+        "seconds": 10.1,
+        "accepted": 2175,
+        "rejected": 0,
+        "replays": 224,
+        "errors": 0,
+        "retriedAfterError": 0,
+        "serverErrors": {},
+        "statusCounts": {
+          "200": 224,
+          "201": 2175
+        },
+        "throughputPerSecond": 236.6,
+        "clientLatencyMs": {
+          "p50": 102.2,
+          "p95": 358.1,
+          "p99": 408.3,
+          "max": 505.6
+        },
+        "serverLatencyMs": {
+          "p50": 250,
+          "p95": 500,
+          "p99": 500
+        },
+        "walletLockWaitAvgMs": 85.27,
+        "lockConflicts": 0,
+        "retries": 0,
+        "outboxMaxLagSeconds": 7.91,
+        "outboxMaxPending": 2167,
+        "outboxDrainSeconds": 7.93,
+        "outboxCycle": {
+          "cycles": 4350,
+          "eventsPerCycle": 1,
+          "claimAvgMs": 1.3,
+          "publishAvgMs": 1.6,
+          "saveAvgMs": 0.3
+        },
+        "invariants": {
+          "ok": true,
+          "walletsWhereBalanceDiffersFromLedger": 0,
+          "debitEntries": 2175,
+          "expectedDebitEntries": 2175,
+          "betTransactions": 2175,
+          "expectedBetTransactions": 2175,
+          "balanceDifference": "0.00"
+        }
+      }
+    ],
+    [
+      {
+        "scenario": "wallets distribuídas (500 wallets)",
+        "concurrency": 8,
+        "wallets": 500,
+        "processes": 3,
+        "seconds": 10,
+        "accepted": 6000,
+        "rejected": 0,
+        "replays": 662,
+        "errors": 0,
+        "retriedAfterError": 0,
+        "serverErrors": {},
+        "statusCounts": {
+          "200": 662,
+          "201": 6000
+        },
+        "throughputPerSecond": 665.6,
+        "clientLatencyMs": {
+          "p50": 12.1,
+          "p95": 18.1,
+          "p99": 24,
+          "max": 67.3
+        },
+        "serverLatencyMs": {
+          "p50": 25,
+          "p95": 25,
+          "p99": 25
+        },
+        "walletLockWaitAvgMs": 0.99,
+        "lockConflicts": 0,
+        "retries": 0,
+        "outboxMaxLagSeconds": 0.12,
+        "outboxMaxPending": 57,
+        "outboxDrainSeconds": 0.11,
+        "outboxCycle": {
+          "cycles": 1285,
+          "eventsPerCycle": 9.3,
+          "claimAvgMs": 2.6,
+          "publishAvgMs": 5.7,
+          "saveAvgMs": 1
+        },
+        "invariants": {
+          "ok": true,
+          "walletsWhereBalanceDiffersFromLedger": 0,
+          "debitEntries": 6000,
+          "expectedDebitEntries": 6000,
+          "betTransactions": 6000,
+          "expectedBetTransactions": 6000,
+          "balanceDifference": "0.00"
+        }
+      },
+      {
+        "scenario": "wallets distribuídas (500 wallets)",
+        "concurrency": 32,
+        "wallets": 500,
+        "processes": 3,
+        "seconds": 10,
+        "accepted": 7689,
+        "rejected": 0,
+        "replays": 833,
+        "errors": 0,
+        "retriedAfterError": 0,
+        "serverErrors": {},
+        "statusCounts": {
+          "200": 833,
+          "201": 7689
+        },
+        "throughputPerSecond": 850.1,
+        "clientLatencyMs": {
+          "p50": 37.7,
+          "p95": 62.8,
+          "p99": 78.5,
+          "max": 134.6
+        },
+        "serverLatencyMs": {
+          "p50": 50,
+          "p95": 100,
+          "p99": 100
+        },
+        "walletLockWaitAvgMs": 2.14,
+        "lockConflicts": 0,
+        "retries": 0,
+        "outboxMaxLagSeconds": 0.64,
+        "outboxMaxPending": 336,
+        "outboxDrainSeconds": 0.11,
+        "outboxCycle": {
+          "cycles": 415,
+          "eventsPerCycle": 37.1,
+          "claimAvgMs": 14.8,
+          "publishAvgMs": 26.3,
+          "saveAvgMs": 4.9
+        },
+        "invariants": {
+          "ok": true,
+          "walletsWhereBalanceDiffersFromLedger": 0,
+          "debitEntries": 7689,
+          "expectedDebitEntries": 7689,
+          "betTransactions": 7689,
+          "expectedBetTransactions": 7689,
+          "balanceDifference": "0.00"
+        }
+      },
+      {
+        "scenario": "wallets distribuídas (500 wallets)",
+        "concurrency": 96,
+        "wallets": 500,
+        "processes": 3,
+        "seconds": 10.1,
+        "accepted": 7757,
+        "rejected": 0,
+        "replays": 807,
+        "errors": 0,
+        "retriedAfterError": 0,
+        "serverErrors": {},
+        "statusCounts": {
+          "200": 807,
+          "201": 7757
+        },
+        "throughputPerSecond": 847.5,
+        "clientLatencyMs": {
+          "p50": 109.1,
+          "p95": 188.4,
+          "p99": 204.5,
+          "max": 243.4
+        },
+        "serverLatencyMs": {
+          "p50": 250,
+          "p95": 250,
+          "p99": 250
+        },
+        "walletLockWaitAvgMs": 2.31,
+        "lockConflicts": 0,
+        "retries": 0,
+        "outboxMaxLagSeconds": 1.21,
+        "outboxMaxPending": 669,
+        "outboxDrainSeconds": 0.11,
+        "outboxCycle": {
+          "cycles": 264,
+          "eventsPerCycle": 58.8,
+          "claimAvgMs": 20.3,
+          "publishAvgMs": 42.4,
+          "saveAvgMs": 5.9
+        },
+        "invariants": {
+          "ok": true,
+          "walletsWhereBalanceDiffersFromLedger": 0,
+          "debitEntries": 7757,
+          "expectedDebitEntries": 7757,
+          "betTransactions": 7757,
+          "expectedBetTransactions": 7757,
+          "balanceDifference": "0.00"
+        }
+      },
+      {
+        "scenario": "wallet quente (1 wallet)",
+        "concurrency": 32,
+        "wallets": 1,
+        "processes": 3,
+        "seconds": 10.1,
+        "accepted": 2227,
+        "rejected": 0,
+        "replays": 232,
+        "errors": 0,
+        "retriedAfterError": 0,
+        "serverErrors": {},
+        "statusCounts": {
+          "200": 232,
+          "201": 2227
+        },
+        "throughputPerSecond": 242.8,
+        "clientLatencyMs": {
+          "p50": 102.7,
+          "p95": 345.3,
+          "p99": 397.6,
+          "max": 503.9
+        },
+        "serverLatencyMs": {
+          "p50": 250,
+          "p95": 500,
+          "p99": 500
+        },
+        "walletLockWaitAvgMs": 84.15,
+        "lockConflicts": 0,
+        "retries": 0,
+        "outboxMaxLagSeconds": 8.71,
+        "outboxMaxPending": 2308,
+        "outboxDrainSeconds": 8.75,
+        "outboxCycle": {
+          "cycles": 4454,
+          "eventsPerCycle": 1,
+          "claimAvgMs": 1.4,
+          "publishAvgMs": 1.6,
+          "saveAvgMs": 0.4
+        },
+        "invariants": {
+          "ok": true,
+          "walletsWhereBalanceDiffersFromLedger": 0,
+          "debitEntries": 2227,
+          "expectedDebitEntries": 2227,
+          "betTransactions": 2227,
+          "expectedBetTransactions": 2227,
+          "balanceDifference": "0.00"
+        }
+      }
+    ],
+    [
+      {
+        "scenario": "wallets distribuídas (500 wallets)",
+        "concurrency": 8,
+        "wallets": 500,
+        "processes": 3,
+        "seconds": 10,
+        "accepted": 5676,
+        "rejected": 0,
+        "replays": 625,
+        "errors": 0,
+        "retriedAfterError": 0,
+        "serverErrors": {},
+        "statusCounts": {
+          "200": 625,
+          "201": 5676
+        },
+        "throughputPerSecond": 629.6,
+        "clientLatencyMs": {
+          "p50": 12.9,
+          "p95": 18.9,
+          "p99": 24.4,
+          "max": 70.9
+        },
+        "serverLatencyMs": {
+          "p50": 25,
+          "p95": 25,
+          "p99": 25
+        },
+        "walletLockWaitAvgMs": 1.03,
+        "lockConflicts": 0,
+        "retries": 0,
+        "outboxMaxLagSeconds": 0.08,
+        "outboxMaxPending": 44,
+        "outboxDrainSeconds": 0.11,
+        "outboxCycle": {
+          "cycles": 1221,
+          "eventsPerCycle": 9.3,
+          "claimAvgMs": 2.9,
+          "publishAvgMs": 6,
+          "saveAvgMs": 1
+        },
+        "invariants": {
+          "ok": true,
+          "walletsWhereBalanceDiffersFromLedger": 0,
+          "debitEntries": 5676,
+          "expectedDebitEntries": 5676,
+          "betTransactions": 5676,
+          "expectedBetTransactions": 5676,
+          "balanceDifference": "0.00"
+        }
+      },
+      {
+        "scenario": "wallets distribuídas (500 wallets)",
+        "concurrency": 32,
+        "wallets": 500,
+        "processes": 3,
+        "seconds": 10,
+        "accepted": 7390,
+        "rejected": 0,
+        "replays": 801,
+        "errors": 0,
+        "retriedAfterError": 0,
+        "serverErrors": {},
+        "statusCounts": {
+          "200": 801,
+          "201": 7390
+        },
+        "throughputPerSecond": 816.6,
+        "clientLatencyMs": {
+          "p50": 39.3,
+          "p95": 64.6,
+          "p99": 78,
+          "max": 140.1
+        },
+        "serverLatencyMs": {
+          "p50": 50,
+          "p95": 100,
+          "p99": 100
+        },
+        "walletLockWaitAvgMs": 2.16,
+        "lockConflicts": 0,
+        "retries": 0,
+        "outboxMaxLagSeconds": 0.56,
+        "outboxMaxPending": 323,
+        "outboxDrainSeconds": 0.11,
+        "outboxCycle": {
+          "cycles": 413,
+          "eventsPerCycle": 35.8,
+          "claimAvgMs": 14.6,
+          "publishAvgMs": 25.6,
+          "saveAvgMs": 4.8
+        },
+        "invariants": {
+          "ok": true,
+          "walletsWhereBalanceDiffersFromLedger": 0,
+          "debitEntries": 7390,
+          "expectedDebitEntries": 7390,
+          "betTransactions": 7390,
+          "expectedBetTransactions": 7390,
+          "balanceDifference": "0.00"
+        }
+      },
+      {
+        "scenario": "wallets distribuídas (500 wallets)",
+        "concurrency": 96,
+        "wallets": 500,
+        "processes": 3,
+        "seconds": 10.1,
+        "accepted": 7469,
+        "rejected": 0,
+        "replays": 784,
+        "errors": 0,
+        "retriedAfterError": 0,
+        "serverErrors": {},
+        "statusCounts": {
+          "200": 784,
+          "201": 7469
+        },
+        "throughputPerSecond": 817.3,
+        "clientLatencyMs": {
+          "p50": 108.2,
+          "p95": 221.7,
+          "p99": 252.8,
+          "max": 300.7
+        },
+        "serverLatencyMs": {
+          "p50": 250,
+          "p95": 250,
+          "p99": 500
+        },
+        "walletLockWaitAvgMs": 2.32,
+        "lockConflicts": 0,
+        "retries": 0,
+        "outboxMaxLagSeconds": 1.03,
+        "outboxMaxPending": 637,
+        "outboxDrainSeconds": 0.11,
+        "outboxCycle": {
+          "cycles": 253,
+          "eventsPerCycle": 59,
+          "claimAvgMs": 18.1,
+          "publishAvgMs": 48.4,
+          "saveAvgMs": 5.1
+        },
+        "invariants": {
+          "ok": true,
+          "walletsWhereBalanceDiffersFromLedger": 0,
+          "debitEntries": 7469,
+          "expectedDebitEntries": 7469,
+          "betTransactions": 7469,
+          "expectedBetTransactions": 7469,
+          "balanceDifference": "0.00"
+        }
+      },
+      {
+        "scenario": "wallet quente (1 wallet)",
+        "concurrency": 32,
+        "wallets": 1,
+        "processes": 3,
+        "seconds": 10.1,
+        "accepted": 2206,
+        "rejected": 0,
+        "replays": 227,
+        "errors": 0,
+        "retriedAfterError": 0,
+        "serverErrors": {},
+        "statusCounts": {
+          "200": 227,
+          "201": 2206
+        },
+        "throughputPerSecond": 240.3,
+        "clientLatencyMs": {
+          "p50": 92.3,
+          "p95": 360,
+          "p99": 415,
+          "max": 606.9
+        },
+        "serverLatencyMs": {
+          "p50": 100,
+          "p95": 500,
+          "p99": 500
+        },
+        "walletLockWaitAvgMs": 83.1,
+        "lockConflicts": 0,
+        "retries": 0,
+        "outboxMaxLagSeconds": 8.19,
+        "outboxMaxPending": 2234,
+        "outboxDrainSeconds": 8.32,
+        "outboxCycle": {
+          "cycles": 4412,
+          "eventsPerCycle": 1,
+          "claimAvgMs": 1.3,
+          "publishAvgMs": 1.6,
+          "saveAvgMs": 0.3
+        },
+        "invariants": {
+          "ok": true,
+          "walletsWhereBalanceDiffersFromLedger": 0,
+          "debitEntries": 2206,
+          "expectedDebitEntries": 2206,
+          "betTransactions": 2206,
+          "expectedBetTransactions": 2206,
+          "balanceDifference": "0.00"
+        }
+      }
+    ]
+  ],
+  "environment": {
+    "generatedAt": "2026-11-25T00:51:45.352Z",
+    "host": "Darwin 27.2.0 arm64",
+    "cpu": "Apple M4 x10",
+    "memoryGB": 16,
+    "bun": "1.4.5",
+    "applicationProcesses": 3,
+    "dbPoolMaxPerProcess": 10,
+    "postgres": "PostgreSQL 17.11 (Debian 17.11-1.pgdg13+2) on aarch64-unknown-linux-gnu",
+    "postgresMaxConnections": "100",
+    "container": "Ubuntu 24.04.4 LTS, 2 CPUs, 2054840320 bytes",
+    "loadGenerator": "mesma máquina dos servidores, processo Bun único com fetch",
+    "durationSecondsPerLevel": 10,
+    "duplicateEveryNthRequest": 10,
+    "otherConnectionsAtStart": 0
+  }
+}
